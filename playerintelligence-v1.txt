@@ -1,0 +1,28 @@
+The Streamlit dashboard shows 4 empty KPI cards/boxes at the top of the Scoreboard view.
+
+Task:
+Populate those 4 KPI cards with deterministic aggregates computed from the filtered dataset.
+
+Constraints:
+- Do NOT redesign the UI, layout, styling, or spacing.
+- Do NOT change any existing charts/tables logic.
+- Do NOT add any AI content.
+- Keep changes minimal and localized.
+
+KPI content (suggested):
+1) Total Decisions (count of decision rows in current filters)
+2) Overall Success Rate (mean of success flag, or derived success_rate)
+3) Best Decision Type (by success rate, only if sample size >= min_sample_size)
+4) Worst Lifecycle Stage (by success rate, only if sample size >= min_sample_size)
+
+Rules:
+- Respect existing filters (time window, game, genre, lifecycle stage, decision type).
+- Respect existing minimum sample size logic; if insufficient data, show “Insufficient sample” instead of a number.
+- Ensure values render in those top boxes (no blanks).
+
+After implementing:
+- Briefly state which file(s) you changed
+- How each KPI is computed
+- How to run and verify (streamlit run app/main.py)
+
+create a new git branch called playerintelligence-ver1

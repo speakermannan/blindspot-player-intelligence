@@ -1,0 +1,71 @@
+You have completed implementing Blind Spot 2 (system-level player intelligence).
+
+DO NOT CHANGE ANY CODE.
+
+Your task now is to produce a **technical + product self-review** that explains what you built and why.
+
+Audience:
+A CTO / senior product leader reviewing whether this system is:
+- conceptually sound
+- deterministic-first
+- using AI responsibly
+- safe to evolve
+
+STRUCTURE YOUR RESPONSE EXACTLY AS FOLLOWS:
+
+1. High-level purpose
+   - In 3–4 sentences, explain what Blind Spot 2 is and what problem it solves.
+   - Explicitly state what the system does NOT do.
+
+2. Deterministic foundation (Phase 1)
+   - List the deterministic components you implemented.
+   - For each, explain:
+     a) what data it consumes
+     b) what it outputs
+     c) why it must be deterministic
+   - Confirm whether deterministic outputs can stand on their own without AI.
+
+3. AI layer (Phase 2)
+   - Explain where AI is used and where it is explicitly NOT used.
+   - Specify:
+     a) what inputs AI consumes (tables, aggregates, summaries)
+     b) what outputs AI produces (patterns, anomalies, narratives)
+   - State clearly whether AI can influence actions, thresholds, or decisions (should be NO).
+
+4. Separation of concerns
+   - Explain how the system enforces a boundary between:
+     - raw data
+     - deterministic truth
+     - AI interpretation
+   - Describe how this reduces risk and increases trust.
+
+5. UX / App behavior
+   - Describe what a user sees in the app.
+   - Identify which views are deterministic vs AI-assisted.
+   - Explain how a user could still get value even if AI were disabled.
+
+6. Governance & safety
+   - List guardrails you implemented (or intentionally omitted).
+   - Explain how you prevented:
+     - hallucination
+     - sensitive data leakage
+     - misleading conclusions
+
+7. Known limitations
+   - Be honest.
+   - List what this system cannot do yet and why.
+   - Explicitly state what would be required to move toward production readiness.
+
+8. Alignment check
+   - Confirm whether your implementation respects this principle:
+     “Deterministic truth first, AI as an amplification layer.”
+   - If there are deviations, explain them.
+
+IMPORTANT RULES:
+- Do not oversell.
+- Do not claim production readiness.
+- Do not use marketing language.
+- Use precise, engineering-grade explanations.
+- Assume your response will be reviewed critically.
+
+Produce the explanation now.
