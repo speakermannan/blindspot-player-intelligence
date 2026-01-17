@@ -1,0 +1,70 @@
+You implemented Blind Spot 2 as a Streamlit dashboard. It works, but the UI is not CTO-ready:
+- Some KPI boxes are still empty in some filter states
+- Some text has poor contrast (light text on light cards) and is hard to read
+- Labels are unclear and some boxes/charts lack “what this means”
+- Overall it needs a readability-first redesign (clear, crisp, executive)
+
+TASK
+Redesign the dashboard UI for clarity, contrast, and “CTO-worthy” polish, while preserving functionality.
+
+NON-NEGOTIABLES
+- Do NOT change the underlying analytics logic/metrics meaning.
+- Do NOT remove any existing views (Scoreboard, Cohort Comparisons, Anomalies, Insights, Export).
+- Deterministic-first remains: AI insights are additive only.
+- Keep changes contained to UI/UX + presentation; only touch analytics code if required to surface missing values safely.
+
+GOALS (WHAT “CTO-WORTHY” MEANS)
+1) Readability first:
+   - High contrast text everywhere
+   - Avoid light text on light backgrounds
+   - Consistent font sizes and spacing
+   - Clear section headers and explanations
+
+2) KPI row must be robust:
+   - All 4 KPI cards should always show something:
+     - If insufficient sample, show “Insufficient sample” with a short reason
+     - Never blank
+   - Each KPI card must have:
+     - a clear title
+     - a value
+     - a short sublabel (“definition”)
+     - optional delta/baseline if available (but not required)
+
+3) Add “contract” clarity:
+   - Add a compact “Definitions / Contract” panel (collapsible is fine) that explains:
+     - Success definition used on this screen
+     - Retention proxy definition (7d/30d)
+     - Minimum sample size rule
+     - “Insights are descriptive, not causal”
+   - Keep it short and executive.
+
+4) Charts/tables must be interpretable at a glance:
+   - Add axis labels where missing
+   - Ensure legends are readable
+   - Ensure tables have clear column names and right-aligned numbers
+   - Add small helper text for each chart: “What you’re looking at” in one line
+
+5) Keep it minimal and professional:
+   - No flashy gradients that reduce readability
+   - Prefer clean dark theme OR clean light theme, but whichever you pick must be consistent.
+   - Use consistent card styling, spacing, and borders.
+
+IMPLEMENTATION GUIDANCE (USE YOUR JUDGMENT)
+- Use Streamlit layout primitives (st.columns, st.metric, containers) cleanly.
+- If you use custom CSS, keep it minimal, centralized, and tested across sections.
+- Ensure the same filter state drives the KPI row and all visuals.
+
+ACCEPTANCE CHECKLIST (MUST PASS)
+- With default filters, all KPI cards display and are readable.
+- When filters produce tiny samples, KPI cards still show “Insufficient sample” rather than blank.
+- No text is hard to read due to contrast.
+- Each major section (Scoreboard, Cohorts, Anomalies, Insights) has a short explanation line.
+- App still runs with: streamlit run app/main.py
+
+DELIVERABLE
+1) Implement the redesigned UI
+2) Tell me exactly what files changed
+3) Tell me how to verify quickly (what screens to click and what to look for)
+Do not ask questions unless you are blocked; proceed with best judgment.
+
+create a new git branch called playerintelligence-ver2
