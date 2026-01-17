@@ -141,20 +141,57 @@ def render_scoreboard(engine: AnalyticsEngine, time_window: int):
             st.caption("⚠️ Low sample size")
 
     with col3:
-        ret7 = overall.get('retention_7d', {})
-        st.metric(
-            "7-Day Retention",
-            format_pct(ret7.get('value')),
-            help="Players active within 7 days after decision"
-        )
+        # Best Decision Type by success rate (respecting min sample size)
+        by_dt = pd.DataFrame(scoreboard['by_decision_type'])
+        if len(by_dt) > 0:
+            reliable_dt = by_dt[by_dt['is_reliable']]
+            if len(reliable_dt) > 0:
+                best_dt = reliable_dt.loc[reliable_dt['success_rate'].idxmax()]
+                st.metric(
+                    "Best Decision Type",
+                    best_dt['decision_type'],
+                    delta=f"{best_dt['success_rate']:.1%} success",
+                    help=f"Highest success rate among decision types with n >= {MIN_SAMPLE_SIZE}"
+                )
+            else:
+                st.metric(
+                    "Best Decision Type",
+                    "Insufficient data",
+                    help=f"No decision type has n >= {MIN_SAMPLE_SIZE}"
+                )
+        else:
+            st.metric(
+                "Best Decision Type",
+                "No data",
+                help="No decision type data available"
+            )
 
     with col4:
-        ret30 = overall.get('retention_30d', {})
-        st.metric(
-            "30-Day Retention",
-            format_pct(ret30.get('value')),
-            help="Players active within 30 days after decision"
-        )
+        # Worst Lifecycle Stage by success rate (respecting min sample size)
+        by_lc = pd.DataFrame(scoreboard['by_lifecycle'])
+        if len(by_lc) > 0:
+            reliable_lc = by_lc[by_lc['is_reliable']]
+            if len(reliable_lc) > 0:
+                worst_lc = reliable_lc.loc[reliable_lc['success_rate'].idxmin()]
+                st.metric(
+                    "Worst Lifecycle Stage",
+                    worst_lc['lifecycle_stage'],
+                    delta=f"{worst_lc['success_rate']:.1%} success",
+                    delta_color="inverse",
+                    help=f"Lowest success rate among lifecycle stages with n >= {MIN_SAMPLE_SIZE}"
+                )
+            else:
+                st.metric(
+                    "Worst Lifecycle Stage",
+                    "Insufficient data",
+                    help=f"No lifecycle stage has n >= {MIN_SAMPLE_SIZE}"
+                )
+        else:
+            st.metric(
+                "Worst Lifecycle Stage",
+                "No data",
+                help="No lifecycle stage data available"
+            )
 
     st.divider()
 
